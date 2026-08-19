@@ -2,11 +2,13 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ZAKARIA TV (ZTV) - Studio Éditorial</title>
     <!-- Google Fonts & FontAwesome Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas pour la génération de fiches images -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
     <style>
         :root {
@@ -44,6 +46,7 @@
             justify-content: center;
             min-height: 100vh;
             overflow-x: hidden;
+            touch-action: manipulation;
         }
 
         .app-container {
@@ -107,8 +110,9 @@
         .icon-btn {
             background: var(--bg-input); border: 1px solid var(--border-color);
             color: var(--text-main); width: 42px; height: 42px; border-radius: 50%;
-            display: flex; justify-content: center; align-items: center; cursor: pointer;
+            display: flex; justify-content: center; align-items: center; cursor: pointer; transition: all 0.2s;
         }
+        .icon-btn:active { transform: scale(0.92); }
 
         /* 1. LOGIN VIEW */
         #login-view { justify-content: center; background: radial-gradient(circle at top, #1A1F2C 0%, #0B0E14 70%); }
@@ -125,9 +129,13 @@
 
         /* 2. DASHBOARD VIEW */
         .dashboard-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .search-bar { position: relative; margin-bottom: 20px; }
+        .search-bar { position: relative; margin-bottom: 12px; }
         .search-bar .input-field { padding-left: 42px; }
         .search-bar i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        .controls-row {
+            display: flex; gap: 10px; margin-bottom: 20px;
+        }
 
         .categories-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
         .category-card {
@@ -160,19 +168,53 @@
             padding: 16px; border-radius: var(--radius-md); margin-bottom: 12px;
             cursor: pointer; transition: border-color 0.2s; position: relative;
         }
-        .script-card:hover { border-color: rgba(255,255,255,0.2); }
-        .script-card h4 { font-size: 15px; font-weight: 700; color: #FFF; margin-bottom: 6px; }
+        .script-card.pinned {
+            border-color: rgba(229, 169, 60, 0.4);
+            background: linear-gradient(145deg, var(--bg-card), rgba(229, 169, 60, 0.03));
+        }
+        .script-card h4 { font-size: 15px; font-weight: 700; color: #FFF; margin-bottom: 6px; padding-right: 40px; }
         .script-card p { font-size: 12px; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
-        .script-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 10px; color: var(--text-muted); }
+        .script-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 10px; color: var(--text-muted); flex-wrap: wrap; gap: 6px; }
+
+        .card-indicators {
+            position: absolute; top: 16px; right: 16px; display: flex; gap: 6px; font-size: 12px;
+        }
+        .ind-pin { color: var(--cat-tous); }
+        .ind-fav { color: #EC4899; }
 
         .badge-status {
             font-size: 9px; font-weight: 800; padding: 4px 8px; border-radius: 4px;
-            text-transform: uppercase; letter-spacing: 0.5px;
+            text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 4px;
         }
+        .badge-tourner { background: rgba(255, 59, 48, 0.15); color: var(--cat-tourner); border: 1px solid var(--cat-tourner); }
+        .badge-tourne { background: rgba(59, 130, 246, 0.15); color: var(--cat-tourne); border: 1px solid var(--cat-tourne); }
+        .badge-publie { background: rgba(16, 185, 129, 0.15); color: var(--cat-publie); border: 1px solid var(--cat-publie); }
         .badge-confirmed { background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid #10B981; }
 
-        /* 4. READER VIEW (INTERFACE DE LECTURE CINÉMATOGRAPHIQUE) */
+        /* 4. READER VIEW (INTERFACE DE LECTURE CINÉMATOGRAPHIQUE & BOUTONS PREMIUM) */
         #reader-view { background: linear-gradient(180deg, #121620 0%, #0B0E14 100%); }
+        
+        .action-bar-primary {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px;
+        }
+        .action-btn {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); padding: 10px 4px; color: var(--text-main);
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            font-size: 10px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+        }
+        .action-btn i { font-size: 16px; color: var(--cat-tous); }
+        .action-btn:active { transform: scale(0.95); background: var(--bg-input); }
+        .action-btn.active-fav i { color: #EC4899; }
+        .action-btn.active-pin i { color: var(--cat-tous); }
+
+        .workflow-transfer-box {
+            background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); padding: 12px; margin-bottom: 16px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .workflow-transfer-box span { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+
         .reader-title {
             font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 800;
             color: #FFF; line-height: 1.35; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.5);
@@ -192,13 +234,15 @@
             backdrop-filter: blur(5px); margin-bottom: 20px; flex: 1;
         }
 
-        /* Signature & Confirmation */
         .confirmation-box {
             text-align: center; padding: 20px; border-top: 1px dashed var(--border-color); margin-top: 10px;
         }
         .signature-text {
-            font-family: 'Great Vibes', cursive; font-size: 32px; color: var(--cat-tous);
+            font-family: 'Great Vibes', cursive; font-size: 30px; color: var(--cat-tous);
             margin-top: 8px; text-shadow: 0 0 12px rgba(229, 169, 60, 0.3);
+        }
+        .signature-sub {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-top: -4px;
         }
 
         /* FAB */
@@ -211,7 +255,7 @@
         }
         @media (max-width: 480px) { .fab { right: 24px; transform: none; } }
 
-        /* Modals */
+        /* Modals & Dropdowns */
         .modal-overlay {
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
             background: rgba(0,0,0,0.85); display: none; justify-content: center;
@@ -221,11 +265,46 @@
             background: var(--bg-card); border: 1px solid var(--border-color);
             border-radius: var(--radius-lg); padding: 24px; width: 100%; max-width: 360px; text-align: center;
         }
+
+        .dropdown-menu {
+            position: absolute; right: 20px; top: 60px; background: var(--bg-card);
+            border: 1px solid var(--border-color); border-radius: var(--radius-md);
+            box-shadow: var(--shadow-premium); display: none; flex-direction: column;
+            z-index: 80; min-width: 180px; overflow: hidden;
+        }
+        .dropdown-item {
+            padding: 12px 16px; font-size: 12px; font-weight: 600; color: var(--text-main);
+            display: flex; align-items: center; gap: 10px; cursor: pointer; border-bottom: 1px solid var(--border-color);
+        }
+        .dropdown-item:last-child { border-bottom: none; }
+        .dropdown-item:active { background: var(--bg-input); }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+            background: var(--cat-tous); color: #000; font-weight: 800; font-size: 12px;
+            padding: 10px 20px; border-radius: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            display: none; z-index: 200; animation: popUp 0.3s ease;
+        }
+        @keyframes popUp {
+            from { opacity: 0; transform: translate(-50%, 10px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* Image Export Card Hidden Container */
+        #export-card-hidden {
+            position: absolute; left: -9999px; top: -9999px; width: 450px;
+            background: #0B0E14; color: #FFF; padding: 30px; border: 2px solid #E5A93C;
+            border-radius: 16px; font-family: 'Plus Jakarta Sans', sans-serif;
+        }
     </style>
 </head>
 <body>
 
 <div class="app-container">
+
+    <!-- Toast Notification -->
+    <div id="toast-msg" class="toast">✓ Action réussie</div>
 
     <!-- 1. VUE DE CONNEXION -->
     <div id="login-view" class="view active">
@@ -277,6 +356,18 @@
             <input type="text" id="search-input" class="input-field" placeholder="Rechercher dans les archives..." oninput="searchGlobal(this.value)">
         </div>
 
+        <div class="controls-row">
+            <select id="sort-select" class="input-field" onchange="changeSortOption(this.value)" style="padding: 10px 14px; font-size: 12px; font-weight: 700;">
+                <option value="recent">↕️ Trier par : Plus récent</option>
+                <option value="old">↕️ Trier par : Plus ancien</option>
+                <option value="alpha">↕️ Trier par : Ordre alphabétique</option>
+                <option value="modified">↕️ Trier par : Dernière modification</option>
+                <option value="fav">⭐ Tri : Favoris d'abord</option>
+                <option value="pin">📌 Tri : Épinglés d'abord</option>
+                <option value="confirmed">✓ Tri : Confirmés d'abord</option>
+            </select>
+        </div>
+
         <!-- Grille des Catégories -->
         <div class="categories-grid">
             <div class="category-card" style="--card-color: var(--cat-tous)" onclick="openCategory('TOUS')">
@@ -326,29 +417,59 @@
             <div style="width: 42px;"></div>
         </div>
 
-        <div class="cat-header-banner" id="cat-banner">
-            <!-- Rempli dynamiquement -->
-        </div>
+        <div class="cat-header-banner" id="cat-banner"></div>
 
-        <div id="category-script-list" style="flex: 1; padding-bottom: 80px;">
-            <!-- Liste dynamique de la catégorie -->
-        </div>
+        <div id="category-script-list" style="flex: 1; padding-bottom: 80px;"></div>
 
         <button class="fab" onclick="openEditor()" title="Nouveau script">
             <i class="fa-solid fa-plus"></i>
         </button>
     </div>
 
-    <!-- 4. VUE LECTEUR DE SCRIPT (CINÉMATOGRAPHIQUE) -->
-    <div id="reader-view" class="view">
+    <!-- 4. VUE LECTEUR DE SCRIPT (BOUTONS PREMIUM & FONCTIONS AVANCÉES) -->
+    <div id="reader-view" class="view" style="position: relative;">
         <div class="dashboard-top">
             <button class="icon-btn" onclick="backFromReader()">
                 <i class="fa-solid fa-arrow-left"></i>
             </button>
             <span style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Lecture Éditoriale</span>
-            <button class="icon-btn" onclick="openEditor(currentScriptId)" title="Modifier">
-                <i class="fa-solid fa-pen"></i>
+            <button class="icon-btn" onclick="toggleDropdownMenu()" title="Options">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
             </button>
+        </div>
+
+        <!-- Menu déroulant "Plus" -->
+        <div class="dropdown-menu" id="reader-dropdown">
+            <div class="dropdown-item" onclick="openEditor(currentScriptId)"><i class="fa-solid fa-pen"></i> ✏️ Modifier</div>
+            <div class="dropdown-item" onclick="togglePinScript(currentScriptId)"><i class="fa-solid fa-thumbtack"></i> 📌 Épingler / Désépingler</div>
+            <div class="dropdown-item" onclick="toggleFavoriteScript(currentScriptId)"><i class="fa-solid fa-star"></i> ⭐ Favori</div>
+            <div class="dropdown-item" onclick="shareScriptImage()"><i class="fa-solid fa-image"></i> 🖼️ Partager Fiche Image</div>
+            <div class="dropdown-item" style="color: var(--cat-tourner);" onclick="confirmDelete()"><i class="fa-solid fa-trash"></i> 🗑️ Supprimer</div>
+        </div>
+
+        <!-- Action Bar Principale Premium -->
+        <div class="action-bar-primary">
+            <div class="action-btn" onclick="openEditor(currentScriptId)">
+                <i class="fa-solid fa-pen"></i> Éditer
+            </div>
+            <div class="action-btn" onclick="copyScriptText()">
+                <i class="fa-solid fa-copy"></i> Copier
+            </div>
+            <div class="action-btn" id="btn-fav" onclick="toggleFavoriteScript(currentScriptId)">
+                <i class="fa-solid fa-star"></i> Favori
+            </div>
+            <div class="action-btn" id="btn-pin" onclick="togglePinScript(currentScriptId)">
+                <i class="fa-solid fa-thumbtack"></i> Épingler
+            </div>
+            <div class="action-btn" onclick="shareScriptText()">
+                <i class="fa-solid fa-share-nodes"></i> Partager
+            </div>
+        </div>
+
+        <!-- Transfert Rapide Workflow -->
+        <div class="workflow-transfer-box" id="workflow-box">
+            <span>Workflow Rapide</span>
+            <div id="workflow-buttons" style="display: flex; gap: 8px;"></div>
         </div>
 
         <h1 class="reader-title" id="reader-title">--</h1>
@@ -359,7 +480,7 @@
                 <strong id="reader-cat">--</strong>
             </div>
             <div class="reader-info-item">
-                <span>Statut</span>
+                <span>Statut Badge</span>
                 <strong id="reader-status">--</strong>
             </div>
             <div class="reader-info-item">
@@ -372,13 +493,9 @@
             </div>
         </div>
 
-        <div class="reader-text-container" id="reader-content">
-            <!-- Text Content -->
-        </div>
+        <div class="reader-text-container" id="reader-content"></div>
 
-        <div id="confirmation-area" class="confirmation-box">
-            <!-- Zone dynamique du badge de confirmation ou bouton -->
-        </div>
+        <div id="confirmation-area" class="confirmation-box"></div>
     </div>
 
     <!-- 5. VUE ÉDITEUR / CRÉATION -->
@@ -426,11 +543,25 @@
 
 </div>
 
-<!-- Modal Supprimer -->
+<!-- Container caché pour la conversion en image de la Fiche Éditoriale -->
+<div id="export-card-hidden">
+    <div style="text-align: center; border-bottom: 2px solid #E5A93C; padding-bottom: 15px; margin-bottom: 20px;">
+        <h1 style="font-size: 26px; font-weight: 800; letter-spacing: 2px; color: #FFF; text-transform: uppercase; margin: 0;">ZAKARIA TV</h1>
+        <div style="font-size: 12px; font-weight: 700; color: #E5A93C; letter-spacing: 3px; margin-top: 4px;">STUDIO ÉDITORIAL ZTV</div>
+    </div>
+    <h2 id="export-title" style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: #FFF; margin-bottom: 15px; line-height: 1.4;"></h2>
+    <div id="export-body" style="font-size: 14px; line-height: 1.7; color: #E2E8F0; white-space: pre-wrap; margin-bottom: 25px; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 8px;"></div>
+    <div style="text-align: center; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 15px;">
+        <div style="font-family: 'Great Vibes', cursive; font-size: 32px; color: #E5A93C;">✒︎ 𝒵𝒶𝓀𝒶𝓇𝒾𝒶 𝒯𝓋 ★</div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #9CA3AF; margin-top: 2px;">Porte-voix de la mémoire africaine</div>
+    </div>
+</div>
+
+<!-- Modal Supprimer avec Confirmation Obligatoire -->
 <div class="modal-overlay" id="delete-modal">
     <div class="modal-card">
         <h3 style="margin-bottom: 8px;">Supprimer ce récit ?</h3>
-        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">Cette action est irréversible et supprimera le script du téléphone.</p>
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">Cette action est définitive. Le script sera retiré de l'appareil.</p>
         <div style="display: flex; gap: 10px;">
             <button class="btn btn-secondary" onclick="closeModal()">Annuler</button>
             <button class="btn" style="background: var(--cat-tourner); color: #FFF;" onclick="deleteCurrentScript()">Supprimer</button>
@@ -453,6 +584,7 @@
     let scripts = JSON.parse(localStorage.getItem('ztv_scripts')) || [];
     let currentCategory = 'TOUS';
     let currentScriptId = null;
+    let currentSort = 'recent';
 
     // Initialisation
     window.onload = () => {
@@ -462,8 +594,16 @@
         }
     };
 
+    function showToast(msg) {
+        const toast = document.getElementById('toast-msg');
+        toast.innerText = msg;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 2200);
+    }
+
     function showView(viewId) {
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById('reader-dropdown').style.display = 'none';
         document.getElementById(viewId).classList.add('active');
         if (viewId === 'dashboard-view') updateCounts();
     }
@@ -504,6 +644,13 @@
         });
     }
 
+    function changeSortOption(val) {
+        currentSort = val;
+        if(document.getElementById('category-view').classList.contains('active')) {
+            renderCategoryList();
+        }
+    }
+
     // Vue Dédiée d'une Catégorie
     function openCategory(catKey) {
         currentCategory = catKey;
@@ -524,15 +671,38 @@
         showView('category-view');
     }
 
+    function sortScriptsList(list) {
+        return list.sort((a, b) => {
+            // Règle absolue : Épinglés toujours en premier sauf tri explicite
+            if (currentSort !== 'pin') {
+                if (a.pinned && !b.pinned) return -1;
+                if (!a.pinned && b.pinned) return 1;
+            }
+
+            switch (currentSort) {
+                case 'recent': return b.createdAt - a.createdAt;
+                case 'old': return a.createdAt - b.createdAt;
+                case 'alpha': return a.title.localeCompare(b.title);
+                case 'modified': return b.updatedAt - a.updatedAt;
+                case 'fav': return (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0);
+                case 'pin': return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+                case 'confirmed': return (b.confirmed ? 1 : 0) - (a.confirmed ? 1 : 0);
+                default: return b.createdAt - a.createdAt;
+            }
+        });
+    }
+
     function renderCategoryList(filterQuery = '') {
         const container = document.getElementById('category-script-list');
         container.innerHTML = '';
 
-        const list = scripts.filter(s => {
+        let list = scripts.filter(s => {
             const matchesCat = currentCategory === 'TOUS' || s.category === currentCategory;
             const matchesQuery = s.title.toLowerCase().includes(filterQuery.toLowerCase()) || s.content.toLowerCase().includes(filterQuery.toLowerCase());
             return matchesCat && matchesQuery;
         });
+
+        list = sortScriptsList(list);
 
         if (list.length === 0) {
             container.innerHTML = `<p style="text-align: center; color: var(--text-muted); font-size: 13px; margin-top: 40px;">Aucun script dans cette section.</p>`;
@@ -541,12 +711,22 @@
 
         list.forEach(script => {
             const card = document.createElement('div');
-            card.className = 'script-card';
+            card.className = `script-card ${script.pinned ? 'pinned' : ''}`;
             card.onclick = () => openReader(script.id);
+            
+            let badgeStyle = 'badge-tourner';
+            if(script.category === 'DÉJÀ TOURNÉS') badgeStyle = 'badge-tourne';
+            if(script.category === 'DÉJÀ PUBLIÉS') badgeStyle = 'badge-publie';
+
             card.innerHTML = `
+                <div class="card-indicators">
+                    ${script.pinned ? '<i class="fa-solid fa-thumbtack ind-pin" title="Épinglé"></i>' : ''}
+                    ${script.favorite ? '<i class="fa-solid fa-star ind-fav" title="Favori"></i>' : ''}
+                </div>
                 <h4>${escapeHtml(script.title)}</h4>
                 <p>${escapeHtml(script.content)}</p>
                 <div class="script-meta">
+                    <span class="badge-status ${badgeStyle}">${script.category}</span>
                     <span><i class="fa-regular fa-clock"></i> ${formatDate(script.updatedAt)}</span>
                     ${script.confirmed ? '<span class="badge-status badge-confirmed"><i class="fa-solid fa-check"></i> CONFIRMÉ</span>' : ''}
                 </div>
@@ -562,7 +742,7 @@
         }
     }
 
-    // Vue Lecteur Éditorial
+    // Vue Lecteur Éditorial & Boutons Premium
     function openReader(id) {
         currentScriptId = id;
         const script = scripts.find(s => s.id === id);
@@ -574,6 +754,24 @@
         document.getElementById('reader-updated').innerText = formatDate(script.updatedAt);
         document.getElementById('reader-content').innerText = script.content;
 
+        // Met à jour les états des boutons favoris / pin
+        const btnFav = document.getElementById('btn-fav');
+        const btnPin = document.getElementById('btn-pin');
+        btnFav.className = `action-btn ${script.favorite ? 'active-fav' : ''}`;
+        btnPin.className = `action-btn ${script.pinned ? 'active-pin' : ''}`;
+
+        // Configuration Workflow Rapide
+        const wfBox = document.getElementById('workflow-buttons');
+        wfBox.innerHTML = '';
+        
+        if (script.category === 'À TOURNER') {
+            wfBox.innerHTML = `<button class="btn btn-secondary" style="font-size:10px; padding:6px 10px;" onclick="transferCategory('DÉJÀ TOURNÉS')">🎥 Passer à DÉJÀ TOURNÉ</button>`;
+        } else if (script.category === 'DÉJÀ TOURNÉS') {
+            wfBox.innerHTML = `<button class="btn btn-secondary" style="font-size:10px; padding:6px 10px;" onclick="transferCategory('DÉJÀ PUBLIÉS')">📢 Passer à DÉJÀ PUBLIÉ</button>`;
+        } else {
+            wfBox.innerHTML = `<span style="font-size:10px; color:var(--text-muted);">Inclus dans ${script.category}</span>`;
+        }
+
         const confirmArea = document.getElementById('confirmation-area');
         if (script.confirmed) {
             confirmArea.innerHTML = `
@@ -581,6 +779,7 @@
                     ✓ SCRIPT CONFIRMÉ LE ${formatDate(script.confirmedAt)}
                 </div>
                 <div class="signature-text">✒︎ 𝒵𝒶𝓀𝒶𝓇𝒾𝒶 𝒯𝓋 ★</div>
+                <div class="signature-sub">Porte-voix de la mémoire africaine</div>
             `;
         } else {
             confirmArea.innerHTML = `
@@ -593,12 +792,99 @@
         showView('reader-view');
     }
 
+    function toggleDropdownMenu() {
+        const menu = document.getElementById('reader-dropdown');
+        menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+    }
+
     function backFromReader() {
-        if(document.getElementById('category-view').classList.contains('active')) {
-            showView('category-view');
-        } else {
-            openCategory(currentCategory);
+        openCategory(currentCategory);
+    }
+
+    // Actions Premium sur Script
+    function transferCategory(newCat) {
+        const script = scripts.find(s => s.id === currentScriptId);
+        if (script) {
+            script.category = newCat;
+            script.updatedAt = Date.now();
+            persistScripts();
+            openReader(currentScriptId);
+            showToast(`✓ Déplacé vers ${newCat}`);
         }
+    }
+
+    function toggleFavoriteScript(id) {
+        const script = scripts.find(s => s.id === id);
+        if (script) {
+            script.favorite = !script.favorite;
+            persistScripts();
+            openReader(id);
+            showToast(script.favorite ? '⭐ Ajouté aux favoris' : 'Retiré des favoris');
+        }
+    }
+
+    function togglePinScript(id) {
+        const script = scripts.find(s => s.id === id);
+        if (script) {
+            script.pinned = !script.pinned;
+            persistScripts();
+            openReader(id);
+            showToast(script.pinned ? '📌 Script épinglé en haut' : 'Script désépinglé');
+        }
+    }
+
+    function copyScriptText() {
+        const script = scripts.find(s => s.id === currentScriptId);
+        if (script) {
+            const formattedText = `${script.title}\n\n${script.content}\n\n✒︎ 𝒵𝒶𝓀𝒶𝓇𝒾𝒶 𝒯𝓋 ★\nPorte-voix de la mémoire africaine`;
+            navigator.clipboard.writeText(formattedText).then(() => {
+                showToast('✓ Script copié avec succès');
+            });
+        }
+    }
+
+    function shareScriptText() {
+        const script = scripts.find(s => s.id === currentScriptId);
+        if (script) {
+            const shareData = {
+                title: script.title,
+                text: `ZAKARIA TV — ZTV\n\n🎬 ${script.title.toUpperCase()}\n\n${script.content}\n\n✒︎ 𝒵𝒶𝓀𝒶𝓇𝒾𝒶 𝒯𝓋 ★\nPorte-voix de la mémoire africaine`
+            };
+            if (navigator.share) {
+                navigator.share(shareData).catch(() => {});
+            } else {
+                copyScriptText();
+            }
+        }
+    }
+
+    function shareScriptImage() {
+        const script = scripts.find(s => s.id === currentScriptId);
+        if (!script) return;
+
+        document.getElementById('export-title').innerText = script.title;
+        document.getElementById('export-body').innerText = script.content;
+
+        const target = document.getElementById('export-card-hidden');
+
+        html2canvas(target, { backgroundColor: '#0B0E14', scale: 2 }).then(canvas => {
+            canvas.toBlob(blob => {
+                const file = new File([blob], `${script.title}.png`, { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    navigator.share({
+                        files: [file],
+                        title: script.title,
+                        text: 'Fiche Éditoriale ZAKARIA TV'
+                    });
+                } else {
+                    const link = document.createElement('a');
+                    link.download = `ZTV_${script.title}.png`;
+                    link.href = canvas.toDataURL();
+                    link.click();
+                    showToast('🖼️ Fiche image téléchargée');
+                }
+            });
+        });
     }
 
     function markAsConfirmed(id) {
@@ -608,6 +894,7 @@
             script.confirmedAt = Date.now();
             persistScripts();
             openReader(id);
+            showToast('✓ Script confirmé');
         }
     }
 
@@ -668,6 +955,8 @@
                 category,
                 content,
                 confirmed: false,
+                favorite: false,
+                pinned: false,
                 createdAt: now,
                 updatedAt: now
             };
@@ -676,6 +965,7 @@
 
         persistScripts();
         openCategory(category);
+        showToast('💾 Sauvegardé avec succès');
     }
 
     function duplicateScript() {
@@ -693,6 +983,7 @@
         scripts.unshift(copy);
         persistScripts();
         openCategory(copy.category);
+        showToast('📋 Script dupliqué');
     }
 
     function confirmDelete() {
@@ -708,6 +999,7 @@
         persistScripts();
         closeModal();
         openCategory(currentCategory);
+        showToast('🗑️ Script supprimé');
     }
 
     function persistScripts() {
