@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ZAKARIA TV (ZTV) - Studio Éditorial</title>
+    <title>ZAKARIA TV (ZTV) - Studio Éditorial Pro</title>
     <!-- Google Fonts & FontAwesome Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -22,13 +22,16 @@
             --radius-md: 12px;
             --shadow-premium: 0 12px 35px -10px rgba(0, 0, 0, 0.7);
 
-            /* Couleurs thématiques par catégorie */
+            /* Couleurs thématiques par catégorie & workflow */
             --cat-tous: #E5A93C;
             --cat-tourner: #FF3B30;
-            --cat-optimiser: #A855F7;
             --cat-tourne: #3B82F6;
+            --cat-monter: #F59E0B;
+            --cat-verifier: #8B5CF6;
             --cat-publie: #10B981;
-            --cat-modif: #F59E0B;
+            --cat-optimiser: #EC4899;
+            --cat-modif: #6366F1;
+            --cat-corbeille: #EF4444;
         }
 
         * {
@@ -60,7 +63,7 @@
             box-shadow: 0 0 60px rgba(0,0,0,0.9);
         }
 
-        /* Swapping Views */
+        /* Views */
         .view {
             display: none;
             flex-direction: column;
@@ -76,7 +79,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Shared Header Branding */
+        /* Header Branding */
         .brand-header { text-align: center; margin-bottom: 20px; }
         .brand-title { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #FFF; text-transform: uppercase; }
         .brand-tag { font-size: 11px; font-weight: 700; color: var(--cat-tous); letter-spacing: 3px; margin-top: 2px; }
@@ -99,13 +102,14 @@
         .btn {
             width: 100%; padding: 14px; border: none; border-radius: var(--radius-md);
             background: linear-gradient(135deg, #E5A93C, #C98B28);
-            color: #000; font-size: 13px; font-weight: 800; letter-spacing: 1px;
+            color: #000; font-size: 12px; font-weight: 800; letter-spacing: 1px;
             text-transform: uppercase; cursor: pointer; display: flex;
             justify-content: center; align-items: center; gap: 8px; transition: all 0.2s;
         }
         .btn:active { transform: scale(0.98); }
         .btn-secondary { background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-color); }
         .btn-success { background: linear-gradient(135deg, #10B981, #059669); color: #FFF; }
+        .btn-danger { background: linear-gradient(135deg, #EF4444, #DC2626); color: #FFF; }
 
         .icon-btn {
             background: var(--bg-input); border: 1px solid var(--border-color);
@@ -114,7 +118,7 @@
         }
         .icon-btn:active { transform: scale(0.92); }
 
-        /* 1. LOGIN VIEW */
+        /* LOGIN VIEW */
         #login-view { justify-content: center; background: radial-gradient(circle at top, #1A1F2C 0%, #0B0E14 70%); }
         .login-card {
             background: var(--bg-card); padding: 28px 24px; border-radius: var(--radius-lg);
@@ -127,41 +131,48 @@
         .welcome-box p { font-size: 12px; line-height: 1.6; color: #E5E7EB; font-style: italic; }
         .remember-me { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 12px; color: var(--text-muted); }
 
-        /* 2. DASHBOARD VIEW */
-        .dashboard-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        /* DASHBOARD VIEW */
+        .dashboard-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
         .search-bar { position: relative; margin-bottom: 12px; }
         .search-bar .input-field { padding-left: 42px; }
         .search-bar i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
 
-        .controls-row {
-            display: flex; gap: 10px; margin-bottom: 20px;
+        .quick-nav-bar {
+            display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px;
         }
+        .quick-nav-bar::-webkit-scrollbar { display: none; }
+        .nav-chip {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 8px 14px; border-radius: 20px; font-size: 11px; font-weight: 700;
+            white-space: nowrap; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; gap: 6px;
+        }
+        .nav-chip.active { background: var(--cat-tous); color: #000; border-color: var(--cat-tous); }
 
-        .categories-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .categories-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
         .category-card {
             background: var(--bg-card); border: 1px solid var(--border-color);
-            padding: 16px; border-radius: var(--radius-lg); cursor: pointer;
+            padding: 14px; border-radius: var(--radius-lg); cursor: pointer;
             display: flex; flex-direction: column; justify-content: space-between;
-            min-height: 105px; transition: all 0.25s ease; position: relative; overflow: hidden;
+            min-height: 98px; transition: all 0.25s ease; position: relative; overflow: hidden;
         }
         .category-card::before {
             content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
             background: var(--card-color);
         }
         .category-card:active { transform: scale(0.97); }
-        .category-card i { font-size: 22px; color: var(--card-color); margin-bottom: 8px; }
-        .category-name { font-size: 11px; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; }
-        .category-count { font-size: 24px; font-weight: 800; color: #FFF; margin-top: 2px; }
+        .category-card i { font-size: 20px; color: var(--card-color); margin-bottom: 6px; }
+        .category-name { font-size: 10px; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; }
+        .category-count { font-size: 22px; font-weight: 800; color: #FFF; margin-top: 2px; }
 
-        /* 3. CATEGORY VIEW (NOUVELLE INTERFACE DÉDIÉE) */
+        /* CATEGORY VIEW */
         .cat-header-banner {
-            padding: 20px; border-radius: var(--radius-lg); margin-bottom: 20px;
-            display: flex; align-items: center; gap: 16px; border: 1px solid rgba(255,255,255,0.1);
+            padding: 16px; border-radius: var(--radius-lg); margin-bottom: 16px;
+            display: flex; align-items: center; gap: 14px; border: 1px solid rgba(255,255,255,0.1);
             box-shadow: var(--shadow-premium);
         }
-        .cat-header-banner i { font-size: 32px; }
-        .cat-header-banner h2 { font-size: 20px; font-weight: 800; color: #FFF; text-transform: uppercase; }
-        .cat-header-banner p { font-size: 12px; opacity: 0.8; }
+        .cat-header-banner i { font-size: 28px; }
+        .cat-header-banner h2 { font-size: 18px; font-weight: 800; color: #FFF; text-transform: uppercase; }
+        .cat-header-banner p { font-size: 11px; opacity: 0.8; }
 
         .script-card {
             background: var(--bg-card); border: 1px solid var(--border-color);
@@ -172,13 +183,11 @@
             border-color: rgba(229, 169, 60, 0.4);
             background: linear-gradient(145deg, var(--bg-card), rgba(229, 169, 60, 0.03));
         }
-        .script-card h4 { font-size: 15px; font-weight: 700; color: #FFF; margin-bottom: 6px; padding-right: 40px; }
+        .script-card h4 { font-size: 14px; font-weight: 700; color: #FFF; margin-bottom: 6px; padding-right: 40px; line-height: 1.3; }
         .script-card p { font-size: 12px; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
         .script-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 10px; color: var(--text-muted); flex-wrap: wrap; gap: 6px; }
 
-        .card-indicators {
-            position: absolute; top: 16px; right: 16px; display: flex; gap: 6px; font-size: 12px;
-        }
+        .card-indicators { position: absolute; top: 16px; right: 16px; display: flex; gap: 6px; font-size: 12px; }
         .ind-pin { color: var(--cat-tous); }
         .ind-fav { color: #EC4899; }
 
@@ -188,74 +197,94 @@
         }
         .badge-tourner { background: rgba(255, 59, 48, 0.15); color: var(--cat-tourner); border: 1px solid var(--cat-tourner); }
         .badge-tourne { background: rgba(59, 130, 246, 0.15); color: var(--cat-tourne); border: 1px solid var(--cat-tourne); }
+        .badge-monter { background: rgba(245, 158, 11, 0.15); color: var(--cat-monter); border: 1px solid var(--cat-monter); }
+        .badge-verifier { background: rgba(139, 92, 246, 0.15); color: var(--cat-verifier); border: 1px solid var(--cat-verifier); }
         .badge-publie { background: rgba(16, 185, 129, 0.15); color: var(--cat-publie); border: 1px solid var(--cat-publie); }
-        .badge-confirmed { background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid #10B981; }
+        .badge-confirmed { background: rgba(16, 185, 129, 0.2); color: #10B981; border: 1px solid #10B981; }
 
-        /* 4. READER VIEW (INTERFACE DE LECTURE CINÉMATOGRAPHIQUE & BOUTONS PREMIUM) */
+        /* READER VIEW (LECTURE AVANCÉE SCISSION EN PARTIES) */
         #reader-view { background: linear-gradient(180deg, #121620 0%, #0B0E14 100%); }
         
         .action-bar-primary {
-            display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px;
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 16px;
         }
         .action-btn {
             background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: var(--radius-md); padding: 10px 4px; color: var(--text-main);
-            display: flex; flex-direction: column; align-items: center; gap: 6px;
-            font-size: 10px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+            border-radius: var(--radius-md); padding: 10px 2px; color: var(--text-main);
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            font-size: 9px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center;
         }
-        .action-btn i { font-size: 16px; color: var(--cat-tous); }
+        .action-btn i { font-size: 15px; color: var(--cat-tous); }
         .action-btn:active { transform: scale(0.95); background: var(--bg-input); }
         .action-btn.active-fav i { color: #EC4899; }
         .action-btn.active-pin i { color: var(--cat-tous); }
 
-        .workflow-transfer-box {
-            background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);
-            border-radius: var(--radius-md); padding: 12px; margin-bottom: 16px;
-            display: flex; justify-content: space-between; align-items: center;
+        .workflow-stepper {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 12px; border-radius: var(--radius-md); margin-bottom: 16px;
         }
-        .workflow-transfer-box span { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        .stepper-header { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .stepper-buttons { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+        .stepper-btn {
+            background: var(--bg-input); border: 1px solid var(--border-color);
+            padding: 8px 12px; border-radius: 6px; font-size: 10px; font-weight: 700;
+            color: #FFF; white-space: nowrap; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+        }
+        .stepper-btn.current { background: var(--cat-tous); color: #000; border-color: var(--cat-tous); font-weight: 800; }
 
         .reader-title {
-            font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 800;
-            color: #FFF; line-height: 1.35; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-        }
-        .reader-info-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-            background: rgba(255,255,255,0.03); padding: 12px; border-radius: var(--radius-md);
-            border: 1px solid var(--border-color); margin-bottom: 20px; font-size: 11px;
-        }
-        .reader-info-item span { color: var(--text-muted); display: block; font-size: 9px; text-transform: uppercase; }
-        .reader-info-item strong { color: #E5E7EB; font-weight: 600; }
-
-        .reader-text-container {
-            background: rgba(21, 25, 33, 0.7); border: 1px solid var(--border-color);
-            padding: 20px; border-radius: var(--radius-lg); font-size: 15px;
-            line-height: 1.8; color: #E2E8F0; white-space: pre-wrap; font-weight: 400;
-            backdrop-filter: blur(5px); margin-bottom: 20px; flex: 1;
+            font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800;
+            color: #FFF; line-height: 1.35; margin-bottom: 14px;
         }
 
-        .confirmation-box {
-            text-align: center; padding: 20px; border-top: 1px dashed var(--border-color); margin-top: 10px;
+        /* Cartes de texte segmentées par PARTIES */
+        .script-part-card {
+            background: rgba(21, 25, 33, 0.8); border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); padding: 18px; margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3); position: relative;
         }
-        .signature-text {
-            font-family: 'Great Vibes', cursive; font-size: 30px; color: var(--cat-tous);
-            margin-top: 8px; text-shadow: 0 0 12px rgba(229, 169, 60, 0.3);
+        .script-part-card::before {
+            content: ''; position: absolute; left: 0; top: 18px; bottom: 18px;
+            width: 3px; background: var(--cat-tous); border-radius: 0 2px 2px 0;
         }
-        .signature-sub {
-            font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-top: -4px;
+        .part-header {
+            font-size: 11px; font-weight: 800; color: var(--cat-tous); letter-spacing: 2px;
+            text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
         }
+        .part-content {
+            font-size: 14px; line-height: 1.8; color: #E2E8F0; white-space: pre-wrap; font-weight: 400;
+        }
+
+        /* HISTORIQUE DU SCRIPT */
+        .history-box {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); padding: 14px; margin-top: 20px;
+        }
+        .history-title { font-size: 11px; font-weight: 800; color: var(--cat-tous); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .history-item { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.05); padding-bottom: 4px; }
+        .history-item strong { color: #FFF; font-weight: 600; }
+
+        /* VUE STATISTIQUES */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .stat-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 14px; border-radius: var(--radius-md); text-align: center;
+        }
+        .stat-card i { font-size: 20px; margin-bottom: 6px; }
+        .stat-val { font-size: 22px; font-weight: 800; color: #FFF; }
+        .stat-lbl { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
 
         /* FAB */
         .fab {
             position: fixed; bottom: 24px; right: 50%; transform: translateX(170px);
             background: linear-gradient(135deg, #E5A93C, #C98B28); color: #000;
-            width: 56px; height: 56px; border-radius: 50%; display: flex;
+            width: 54px; height: 54px; border-radius: 50%; display: flex;
             justify-content: center; align-items: center; font-size: 20px;
             box-shadow: 0 10px 25px rgba(229, 169, 60, 0.4); cursor: pointer; border: none; z-index: 10;
         }
         @media (max-width: 480px) { .fab { right: 24px; transform: none; } }
 
-        /* Modals & Dropdowns */
+        /* Modals & Menus */
         .modal-overlay {
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
             background: rgba(0,0,0,0.85); display: none; justify-content: center;
@@ -270,7 +299,7 @@
             position: absolute; right: 20px; top: 60px; background: var(--bg-card);
             border: 1px solid var(--border-color); border-radius: var(--radius-md);
             box-shadow: var(--shadow-premium); display: none; flex-direction: column;
-            z-index: 80; min-width: 180px; overflow: hidden;
+            z-index: 80; min-width: 200px; overflow: hidden;
         }
         .dropdown-item {
             padding: 12px 16px; font-size: 12px; font-weight: 600; color: var(--text-main);
@@ -279,7 +308,6 @@
         .dropdown-item:last-child { border-bottom: none; }
         .dropdown-item:active { background: var(--bg-input); }
 
-        /* Toast Notifications */
         .toast {
             position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
             background: var(--cat-tous); color: #000; font-weight: 800; font-size: 12px;
@@ -291,7 +319,6 @@
             to { opacity: 1; transform: translate(-50%, 0); }
         }
 
-        /* Image Export Card Hidden Container */
         #export-card-hidden {
             position: absolute; left: -9999px; top: -9999px; width: 450px;
             background: #0B0E14; color: #FFF; padding: 30px; border: 2px solid #E5A93C;
@@ -303,10 +330,9 @@
 
 <div class="app-container">
 
-    <!-- Toast Notification -->
     <div id="toast-msg" class="toast">✓ Action réussie</div>
 
-    <!-- 1. VUE DE CONNEXION -->
+    <!-- 1. VUE LOGIN -->
     <div id="login-view" class="view active">
         <div class="brand-header">
             <h1 class="brand-title">ZAKARIA TV</h1>
@@ -339,16 +365,21 @@
         </div>
     </div>
 
-    <!-- 2. VUE TABLEAU DE BORD -->
+    <!-- 2. VUE DASHBOARD -->
     <div id="dashboard-view" class="view">
         <div class="dashboard-top">
             <div class="brand-header" style="text-align: left; margin: 0;">
                 <h1 class="brand-title" style="font-size: 18px;">ZAKARIA TV</h1>
                 <div class="brand-tag" style="text-align: left;">STUDIO ÉDITORIAL</div>
             </div>
-            <button class="icon-btn" onclick="logout()" title="Déconnexion">
-                <i class="fa-solid fa-right-from-bracket"></i>
-            </button>
+            <div style="display: flex; gap: 8px;">
+                <button class="icon-btn" onclick="showView('stats-view')" title="Statistiques">
+                    <i class="fa-solid fa-chart-pie" style="color: var(--cat-tous);"></i>
+                </button>
+                <button class="icon-btn" onclick="logout()" title="Déconnexion">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
         </div>
 
         <div class="search-bar">
@@ -356,49 +387,47 @@
             <input type="text" id="search-input" class="input-field" placeholder="Rechercher dans les archives..." oninput="searchGlobal(this.value)">
         </div>
 
-        <div class="controls-row">
-            <select id="sort-select" class="input-field" onchange="changeSortOption(this.value)" style="padding: 10px 14px; font-size: 12px; font-weight: 700;">
-                <option value="recent">↕️ Trier par : Plus récent</option>
-                <option value="old">↕️ Trier par : Plus ancien</option>
-                <option value="alpha">↕️ Trier par : Ordre alphabétique</option>
-                <option value="modified">↕️ Trier par : Dernière modification</option>
-                <option value="fav">⭐ Tri : Favoris d'abord</option>
-                <option value="pin">📌 Tri : Épinglés d'abord</option>
-                <option value="confirmed">✓ Tri : Confirmés d'abord</option>
-            </select>
+        <!-- Navigation Rapide Vue -->
+        <div class="quick-nav-bar">
+            <div class="nav-chip active" onclick="openCategory('TOUS')"><i class="fa-solid fa-layer-group"></i> Tout</div>
+            <div class="nav-chip" onclick="showView('stats-view')"><i class="fa-solid fa-chart-line"></i> Stats</div>
+            <div class="nav-chip" onclick="openCategory('CORBEILLE')"><i class="fa-solid fa-trash-can"></i> Corbeille</div>
+            <div class="nav-chip" onclick="exportData()"><i class="fa-solid fa-download"></i> Exporter</div>
+            <div class="nav-chip" onclick="triggerImport()"><i class="fa-solid fa-upload"></i> Importer</div>
         </div>
+        <input type="file" id="import-file" style="display: none;" accept=".json" onchange="importData(event)">
 
-        <!-- Grille des Catégories -->
+        <!-- Grille des Catégories Principal -->
         <div class="categories-grid">
             <div class="category-card" style="--card-color: var(--cat-tous)" onclick="openCategory('TOUS')">
                 <i class="fa-solid fa-folder-open"></i>
-                <div class="category-name">TOUS</div>
+                <div class="category-name">TOUTES ARCHIVES</div>
                 <div class="category-count" id="count-TOUS">0</div>
             </div>
             <div class="category-card" style="--card-color: var(--cat-tourner)" onclick="openCategory('À TOURNER')">
                 <i class="fa-solid fa-clapperboard"></i>
-                <div class="category-name">À TOURNER</div>
+                <div class="category-name">1. À TOURNER</div>
                 <div class="category-count" id="count-À TOURNER">0</div>
-            </div>
-            <div class="category-card" style="--card-color: var(--cat-optimiser)" onclick="openCategory('À OPTIMISER')">
-                <i class="fa-solid fa-brain"></i>
-                <div class="category-name">À OPTIMISER</div>
-                <div class="category-count" id="count-À OPTIMISER">0</div>
             </div>
             <div class="category-card" style="--card-color: var(--cat-tourne)" onclick="openCategory('DÉJÀ TOURNÉS')">
                 <i class="fa-solid fa-film"></i>
-                <div class="category-name">DÉJÀ TOURNÉS</div>
+                <div class="category-name">2. DÉJÀ TOURNÉS</div>
                 <div class="category-count" id="count-DÉJÀ TOURNÉS">0</div>
+            </div>
+            <div class="category-card" style="--card-color: var(--cat-monter)" onclick="openCategory('À MONTER')">
+                <i class="fa-solid fa-scissors"></i>
+                <div class="category-name">3. À MONTER</div>
+                <div class="category-count" id="count-À MONTER">0</div>
+            </div>
+            <div class="category-card" style="--card-color: var(--cat-verifier)" onclick="openCategory('À VÉRIFIER')">
+                <i class="fa-solid fa-eye"></i>
+                <div class="category-name">4. À VÉRIFIER</div>
+                <div class="category-count" id="count-À VÉRIFIER">0</div>
             </div>
             <div class="category-card" style="--card-color: var(--cat-publie)" onclick="openCategory('DÉJÀ PUBLIÉS')">
                 <i class="fa-solid fa-bullhorn"></i>
-                <div class="category-name">DÉJÀ PUBLIÉS</div>
+                <div class="category-name">5. DÉJÀ PUBLIÉS</div>
                 <div class="category-count" id="count-DÉJÀ PUBLIÉS">0</div>
-            </div>
-            <div class="category-card" style="--card-color: var(--cat-modif)" onclick="openCategory('EN MODIFICATION')">
-                <i class="fa-solid fa-pen-to-square"></i>
-                <div class="category-name">EN MODIF.</div>
-                <div class="category-count" id="count-EN MODIFICATION">0</div>
             </div>
         </div>
 
@@ -407,14 +436,41 @@
         </button>
     </div>
 
-    <!-- 3. VUE DÉDIÉE PAR CATÉGORIE -->
+    <!-- 3. VUE STATISTIQUES -->
+    <div id="stats-view" class="view">
+        <div class="dashboard-top">
+            <button class="icon-btn" onclick="showView('dashboard-view')">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <span style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Tableau Statistiques</span>
+            <div style="width: 42px;"></div>
+        </div>
+
+        <div class="stats-grid" id="stats-container"></div>
+        
+        <div class="history-box" style="margin-top:0;">
+            <div class="history-title">🔒 Sauvegarde & Sécurité</div>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button class="btn btn-secondary" style="font-size:10px;" onclick="exportData()"><i class="fa-solid fa-download"></i> Exporter Fichier JSON</button>
+                <button class="btn btn-secondary" style="font-size:10px;" onclick="triggerImport()"><i class="fa-solid fa-upload"></i> Restauration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. VUE CATÉGORIE / LISTE DES SCRIPTS -->
     <div id="category-view" class="view">
         <div class="dashboard-top">
             <button class="icon-btn" onclick="showView('dashboard-view')">
                 <i class="fa-solid fa-arrow-left"></i>
             </button>
-            <span style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Aperçu Catégorie</span>
-            <div style="width: 42px;"></div>
+            <select id="sort-select" class="input-field" onchange="changeSortOption(this.value)" style="width: auto; padding: 6px 10px; font-size: 11px; font-weight: 700;">
+                <option value="recent">↕️ Plus récent</option>
+                <option value="old">↕️ Plus ancien</option>
+                <option value="alpha">↕️ Alphabétique</option>
+                <option value="modified">↕️ Dernière modif.</option>
+                <option value="fav">⭐ Favoris d'abord</option>
+                <option value="pin">📌 Épinglés d'abord</option>
+            </select>
         </div>
 
         <div class="cat-header-banner" id="cat-banner"></div>
@@ -426,115 +482,96 @@
         </button>
     </div>
 
-    <!-- 4. VUE LECTEUR DE SCRIPT (BOUTONS PREMIUM & FONCTIONS AVANCÉES) -->
+    <!-- 5. VUE LECTURE DU SCRIPT (AÉRÉE EN PARTIES) -->
     <div id="reader-view" class="view" style="position: relative;">
         <div class="dashboard-top">
             <button class="icon-btn" onclick="backFromReader()">
                 <i class="fa-solid fa-arrow-left"></i>
             </button>
-            <span style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Lecture Éditoriale</span>
+            <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Lecture & Workflow</span>
             <button class="icon-btn" onclick="toggleDropdownMenu()" title="Options">
                 <i class="fa-solid fa-ellipsis-vertical"></i>
             </button>
         </div>
 
-        <!-- Menu déroulant "Plus" -->
+        <!-- Menu d'action déroulant -->
         <div class="dropdown-menu" id="reader-dropdown">
             <div class="dropdown-item" onclick="openEditor(currentScriptId)"><i class="fa-solid fa-pen"></i> ✏️ Modifier</div>
             <div class="dropdown-item" onclick="togglePinScript(currentScriptId)"><i class="fa-solid fa-thumbtack"></i> 📌 Épingler / Désépingler</div>
             <div class="dropdown-item" onclick="toggleFavoriteScript(currentScriptId)"><i class="fa-solid fa-star"></i> ⭐ Favori</div>
             <div class="dropdown-item" onclick="shareScriptImage()"><i class="fa-solid fa-image"></i> 🖼️ Partager Fiche Image</div>
-            <div class="dropdown-item" style="color: var(--cat-tourner);" onclick="confirmDelete()"><i class="fa-solid fa-trash"></i> 🗑️ Supprimer</div>
+            <div class="dropdown-item" style="color: var(--cat-corbeille);" onclick="moveToTrash(currentScriptId)"><i class="fa-solid fa-trash"></i> 🗑️ Déplacer en Corbeille</div>
         </div>
 
-        <!-- Action Bar Principale Premium -->
+        <!-- Actions Principales -->
         <div class="action-bar-primary">
-            <div class="action-btn" onclick="openEditor(currentScriptId)">
-                <i class="fa-solid fa-pen"></i> Éditer
-            </div>
-            <div class="action-btn" onclick="copyScriptText()">
-                <i class="fa-solid fa-copy"></i> Copier
-            </div>
-            <div class="action-btn" id="btn-fav" onclick="toggleFavoriteScript(currentScriptId)">
-                <i class="fa-solid fa-star"></i> Favori
-            </div>
-            <div class="action-btn" id="btn-pin" onclick="togglePinScript(currentScriptId)">
-                <i class="fa-solid fa-thumbtack"></i> Épingler
-            </div>
-            <div class="action-btn" onclick="shareScriptText()">
-                <i class="fa-solid fa-share-nodes"></i> Partager
-            </div>
+            <div class="action-btn" onclick="openEditor(currentScriptId)"><i class="fa-solid fa-pen"></i> Éditer</div>
+            <div class="action-btn" onclick="copyScriptText()"><i class="fa-solid fa-copy"></i> Copier</div>
+            <div class="action-btn" id="btn-fav" onclick="toggleFavoriteScript(currentScriptId)"><i class="fa-solid fa-star"></i> Favori</div>
+            <div class="action-btn" id="btn-pin" onclick="togglePinScript(currentScriptId)"><i class="fa-solid fa-thumbtack"></i> Épingler</div>
+            <div class="action-btn" onclick="shareScriptText()"><i class="fa-solid fa-share-nodes"></i> Partager</div>
         </div>
 
-        <!-- Transfert Rapide Workflow -->
-        <div class="workflow-transfer-box" id="workflow-box">
-            <span>Workflow Rapide</span>
-            <div id="workflow-buttons" style="display: flex; gap: 8px;"></div>
+        <!-- Workflow Stepper Automatique -->
+        <div class="workflow-stepper">
+            <div class="stepper-header">Progression du Script</div>
+            <div class="stepper-buttons" id="stepper-buttons-container"></div>
         </div>
 
         <h1 class="reader-title" id="reader-title">--</h1>
 
-        <div class="reader-info-grid">
-            <div class="reader-info-item">
-                <span>Catégorie</span>
-                <strong id="reader-cat">--</strong>
-            </div>
-            <div class="reader-info-item">
-                <span>Statut Badge</span>
-                <strong id="reader-status">--</strong>
-            </div>
-            <div class="reader-info-item">
-                <span>Créé le</span>
-                <strong id="reader-created">--</strong>
-            </div>
-            <div class="reader-info-item">
-                <span>Modifié le</span>
-                <strong id="reader-updated">--</strong>
-            </div>
+        <!-- Conteneur des parties aérées du script -->
+        <div id="reader-parts-container"></div>
+
+        <!-- Zone Signature Confirmation -->
+        <div id="confirmation-area" style="text-align:center; padding: 15px 0;"></div>
+
+        <!-- Journal de l'Historique du Script -->
+        <div class="history-box">
+            <div class="history-title"><i class="fa-solid fa-clock-rotate-left"></i> Historique des dates</div>
+            <div id="history-items-container"></div>
         </div>
-
-        <div class="reader-text-container" id="reader-content"></div>
-
-        <div id="confirmation-area" class="confirmation-box"></div>
     </div>
 
-    <!-- 5. VUE ÉDITEUR / CRÉATION -->
+    <!-- 6. VUE ÉDITEUR DE SCRIPT -->
     <div id="editor-view" class="view">
         <div class="dashboard-top">
             <button class="icon-btn" onclick="showView('dashboard-view')">
                 <i class="fa-solid fa-arrow-left"></i>
             </button>
-            <h3 id="editor-screen-title" style="font-size: 15px;">Édition de Script</h3>
-            <button class="icon-btn" id="delete-btn" style="color: var(--cat-tourner); display: none;" onclick="confirmDelete()">
-                <i class="fa-solid fa-trash"></i>
-            </button>
+            <h3 id="editor-screen-title" style="font-size: 14px;">Édition de Script</h3>
+            <div style="display: flex; gap: 6px;">
+                <button class="icon-btn" id="undo-btn" style="display: none; color: var(--cat-monter);" onclick="undoLastEdit()" title="Annuler la modification">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button class="icon-btn" id="delete-btn" style="color: var(--cat-corbeille); display: none;" onclick="moveToTrash(currentScriptId)">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
         </div>
 
         <div class="input-group">
             <label>Titre de la vidéo</label>
-            <input type="text" id="script-title" class="input-field" placeholder="Ex: Comment Samory Touré a résisté...">
+            <input type="text" id="script-title" class="input-field" placeholder="Ex: La résistance d'Abla Pokou...">
         </div>
 
         <div class="input-group">
-            <label>Catégorie</label>
+            <label>Étape / Catégorie</label>
             <select id="script-category" class="input-field">
-                <option value="À TOURNER">📝 À TOURNER</option>
-                <option value="À OPTIMISER">🧠 À OPTIMISER</option>
-                <option value="DÉJÀ TOURNÉS">🎥 DÉJÀ TOURNÉS</option>
-                <option value="DÉJÀ PUBLIÉS">📢 DÉJÀ PUBLIÉS</option>
-                <option value="EN MODIFICATION">✏️ EN MODIFICATION</option>
+                <option value="À TOURNER">📝 1. À TOURNER</option>
+                <option value="DÉJÀ TOURNÉS">🎥 2. DÉJÀ TOURNÉ</option>
+                <option value="À MONTER">✂️ 3. À MONTER</option>
+                <option value="À VÉRIFIER">👀 4. À VÉRIFIER</option>
+                <option value="DÉJÀ PUBLIÉS">📢 5. DÉJÀ PUBLIÉ</option>
             </select>
         </div>
 
         <div class="input-group" style="flex: 1; display: flex; flex-direction: column;">
             <label>Texte du Script</label>
-            <textarea id="script-content" class="input-field" style="flex: 1; min-height: 220px; resize: none; line-height: 1.6;" placeholder="Écrivez ou collez votre récit ici..."></textarea>
+            <textarea id="script-content" class="input-field" style="flex: 1; min-height: 240px; resize: none; line-height: 1.6;" placeholder="Écrivez votre récit ici. Il sera automatiquement structuré en parties à la lecture..."></textarea>
         </div>
 
         <div style="display: flex; gap: 10px; margin-top: 10px;">
-            <button class="btn btn-secondary" id="duplicate-btn" style="display: none;" onclick="duplicateScript()">
-                <i class="fa-solid fa-copy"></i>
-            </button>
             <button class="btn" onclick="saveScript()">
                 <i class="fa-solid fa-floppy-disk"></i> ENREGISTRER
             </button>
@@ -543,7 +580,7 @@
 
 </div>
 
-<!-- Container caché pour la conversion en image de la Fiche Éditoriale -->
+<!-- Container Caché pour Partage d'Image -->
 <div id="export-card-hidden">
     <div style="text-align: center; border-bottom: 2px solid #E5A93C; padding-bottom: 15px; margin-bottom: 20px;">
         <h1 style="font-size: 26px; font-weight: 800; letter-spacing: 2px; color: #FFF; text-transform: uppercase; margin: 0;">ZAKARIA TV</h1>
@@ -557,27 +594,30 @@
     </div>
 </div>
 
-<!-- Modal Supprimer avec Confirmation Obligatoire -->
+<!-- Modal Suppression Définitive -->
 <div class="modal-overlay" id="delete-modal">
     <div class="modal-card">
-        <h3 style="margin-bottom: 8px;">Supprimer ce récit ?</h3>
-        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">Cette action est définitive. Le script sera retiré de l'appareil.</p>
+        <h3 style="margin-bottom: 8px; color: var(--cat-corbeille);">Suppression Définitive</h3>
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">Êtes-vous sûr de vouloir détruire définitivement ce script ? Cette action est irréversible.</p>
         <div style="display: flex; gap: 10px;">
             <button class="btn btn-secondary" onclick="closeModal()">Annuler</button>
-            <button class="btn" style="background: var(--cat-tourner); color: #FFF;" onclick="deleteCurrentScript()">Supprimer</button>
+            <button class="btn btn-danger" onclick="permanentDeleteScript()">Supprimer</button>
         </div>
     </div>
 </div>
 
 <script>
-    // Configuration & Méta-données des Catégories
+    // Config globale & Workflow
+    const WORKFLOW_STEPS = ['À TOURNER', 'DÉJÀ TOURNÉS', 'À MONTER', 'À VÉRIFIER', 'DÉJÀ PUBLIÉS'];
+
     const CATEGORIES_CONFIG = {
         'TOUS': { color: 'var(--cat-tous)', bg: 'rgba(229, 169, 60, 0.15)', icon: 'fa-folder-open', label: 'Toutes les archives' },
-        'À TOURNER': { color: 'var(--cat-tourner)', bg: 'rgba(255, 59, 48, 0.15)', icon: 'fa-clapperboard', label: 'Prêts pour le tournage' },
-        'À OPTIMISER': { color: 'var(--cat-optimiser)', bg: 'rgba(168, 85, 247, 0.15)', icon: 'fa-brain', label: 'En phase de perfectionnement' },
-        'DÉJÀ TOURNÉS': { color: 'var(--cat-tourne)', bg: 'rgba(59, 130, 246, 0.15)', icon: 'fa-film', label: 'Récits capturés' },
-        'DÉJÀ PUBLIÉS': { color: 'var(--cat-publie)', bg: 'rgba(16, 185, 129, 0.15)', icon: 'fa-bullhorn', label: 'Transmis au public' },
-        'EN MODIFICATION': { color: 'var(--cat-modif)', bg: 'rgba(245, 158, 11, 0.15)', icon: 'fa-pen-to-square', label: 'Révisions en cours' }
+        'À TOURNER': { color: 'var(--cat-tourner)', bg: 'rgba(255, 59, 48, 0.15)', icon: 'fa-clapperboard', label: '1. Étape Tournage' },
+        'DÉJÀ TOURNÉS': { color: 'var(--cat-tourne)', bg: 'rgba(59, 130, 246, 0.15)', icon: 'fa-film', label: '2. Capture Réalisée' },
+        'À MONTER': { color: 'var(--cat-monter)', bg: 'rgba(245, 158, 11, 0.15)', icon: 'fa-scissors', label: '3. Montage Vidéo' },
+        'À VÉRIFIER': { color: 'var(--cat-verifier)', bg: 'rgba(139, 92, 246, 0.15)', icon: 'fa-eye', label: '4. Relecture & Validation' },
+        'DÉJÀ PUBLIÉS': { color: 'var(--cat-publie)', bg: 'rgba(16, 185, 129, 0.15)', icon: 'fa-bullhorn', label: '5. Diffusé au Public' },
+        'CORBEILLE': { color: 'var(--cat-corbeille)', bg: 'rgba(239, 68, 68, 0.15)', icon: 'fa-trash-can', label: 'Éléments supprimés' }
     };
 
     const DEFAULT_PIN = "1234";
@@ -585,14 +625,29 @@
     let currentCategory = 'TOUS';
     let currentScriptId = null;
     let currentSort = 'recent';
+    let inactivityTimer = null;
 
-    // Initialisation
     window.onload = () => {
         if (localStorage.getItem('ztv_remember') === 'true') {
             showView('dashboard-view');
             updateCounts();
         }
+        resetInactivityTimer();
     };
+
+    // Gestion du Verrouillage Automatique d'Inactivité (5 minutes)
+    function resetInactivityTimer() {
+        clearTimeout(inactivityTimer);
+        inactivityTimer = setTimeout(() => {
+            if (!document.getElementById('login-view').classList.contains('active')) {
+                showToast('🔒 Verrouillage automatique d\'inactivité');
+                showView('login-view');
+            }
+        }, 5 * 60 * 1000);
+    }
+    window.onmousemove = resetInactivityTimer;
+    window.onkeypress = resetInactivityTimer;
+    window.ontouchstart = resetInactivityTimer;
 
     function showToast(msg) {
         const toast = document.getElementById('toast-msg');
@@ -606,6 +661,7 @@
         document.getElementById('reader-dropdown').style.display = 'none';
         document.getElementById(viewId).classList.add('active');
         if (viewId === 'dashboard-view') updateCounts();
+        if (viewId === 'stats-view') renderStats();
     }
 
     function togglePasswordVisibility() {
@@ -634,27 +690,53 @@
     }
 
     function updateCounts() {
-        document.getElementById('count-TOUS').innerText = scripts.length;
+        const activeScripts = scripts.filter(s => !s.inTrash);
+        document.getElementById('count-TOUS').innerText = activeScripts.length;
+        
         Object.keys(CATEGORIES_CONFIG).forEach(cat => {
-            if(cat !== 'TOUS') {
-                const count = scripts.filter(s => s.category === cat).length;
+            if(cat !== 'TOUS' && cat !== 'CORBEILLE') {
+                const count = activeScripts.filter(s => s.category === cat).length;
                 const el = document.getElementById(`count-${cat}`);
                 if (el) el.innerText = count;
             }
         });
     }
 
-    function changeSortOption(val) {
-        currentSort = val;
-        if(document.getElementById('category-view').classList.contains('active')) {
-            renderCategoryList();
-        }
+    // STATISTIQUES AUTOMATIQUES
+    function renderStats() {
+        const active = scripts.filter(s => !s.inTrash);
+        const trash = scripts.filter(s => s.inTrash);
+        const container = document.getElementById('stats-container');
+
+        const stats = [
+            { lbl: 'Total Scripts', val: active.length, icon: 'fa-folder', col: 'var(--cat-tous)' },
+            { lbl: 'À Tourner', val: active.filter(s => s.category === 'À TOURNER').length, icon: 'fa-clapperboard', col: 'var(--cat-tourner)' },
+            { lbl: 'Déjà Tournés', val: active.filter(s => s.category === 'DÉJÀ TOURNÉS').length, icon: 'fa-film', col: 'var(--cat-tourne)' },
+            { lbl: 'À Monter', val: active.filter(s => s.category === 'À MONTER').length, icon: 'fa-scissors', col: 'var(--cat-monter)' },
+            { lbl: 'À Vérifier', val: active.filter(s => s.category === 'À VÉRIFIER').length, icon: 'fa-eye', col: 'var(--cat-verifier)' },
+            { lbl: 'Déjà Publiés', val: active.filter(s => s.category === 'DÉJÀ PUBLIÉS').length, icon: 'fa-bullhorn', col: 'var(--cat-publie)' },
+            { lbl: 'Confirmés', val: active.filter(s => s.confirmed).length, icon: 'fa-circle-check', col: '#10B981' },
+            { lbl: 'Favoris', val: active.filter(s => s.favorite).length, icon: 'fa-star', col: '#EC4899' },
+            { lbl: 'Corbeille', val: trash.length, icon: 'fa-trash-can', col: 'var(--cat-corbeille)' }
+        ];
+
+        container.innerHTML = stats.map(st => `
+            <div class="stat-card">
+                <i class="fa-solid ${st.icon}" style="color: ${st.col};"></i>
+                <div class="stat-val">${st.val}</div>
+                <div class="stat-lbl">${st.lbl}</div>
+            </div>
+        `).join('');
     }
 
-    // Vue Dédiée d'une Catégorie
+    function changeSortOption(val) {
+        currentSort = val;
+        renderCategoryList();
+    }
+
     function openCategory(catKey) {
         currentCategory = catKey;
-        const config = CATEGORIES_CONFIG[catKey];
+        const config = CATEGORIES_CONFIG[catKey] || CATEGORIES_CONFIG['TOUS'];
         const banner = document.getElementById('cat-banner');
         
         banner.style.background = config.bg;
@@ -671,14 +753,26 @@
         showView('category-view');
     }
 
-    function sortScriptsList(list) {
-        return list.sort((a, b) => {
-            // Règle absolue : Épinglés toujours en premier sauf tri explicite
+    function renderCategoryList(filterQuery = '') {
+        const container = document.getElementById('category-script-list');
+        container.innerHTML = '';
+
+        let list = scripts.filter(s => {
+            const isTrashCat = currentCategory === 'CORBEILLE';
+            if (isTrashCat) return s.inTrash;
+            if (s.inTrash) return false;
+
+            const matchesCat = currentCategory === 'TOUS' || s.category === currentCategory;
+            const matchesQuery = s.title.toLowerCase().includes(filterQuery.toLowerCase()) || s.content.toLowerCase().includes(filterQuery.toLowerCase());
+            return matchesCat && matchesQuery;
+        });
+
+        // Tri
+        list.sort((a, b) => {
             if (currentSort !== 'pin') {
                 if (a.pinned && !b.pinned) return -1;
                 if (!a.pinned && b.pinned) return 1;
             }
-
             switch (currentSort) {
                 case 'recent': return b.createdAt - a.createdAt;
                 case 'old': return a.createdAt - b.createdAt;
@@ -686,26 +780,12 @@
                 case 'modified': return b.updatedAt - a.updatedAt;
                 case 'fav': return (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0);
                 case 'pin': return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
-                case 'confirmed': return (b.confirmed ? 1 : 0) - (a.confirmed ? 1 : 0);
                 default: return b.createdAt - a.createdAt;
             }
         });
-    }
-
-    function renderCategoryList(filterQuery = '') {
-        const container = document.getElementById('category-script-list');
-        container.innerHTML = '';
-
-        let list = scripts.filter(s => {
-            const matchesCat = currentCategory === 'TOUS' || s.category === currentCategory;
-            const matchesQuery = s.title.toLowerCase().includes(filterQuery.toLowerCase()) || s.content.toLowerCase().includes(filterQuery.toLowerCase());
-            return matchesCat && matchesQuery;
-        });
-
-        list = sortScriptsList(list);
 
         if (list.length === 0) {
-            container.innerHTML = `<p style="text-align: center; color: var(--text-muted); font-size: 13px; margin-top: 40px;">Aucun script dans cette section.</p>`;
+            container.innerHTML = `<p style="text-align: center; color: var(--text-muted); font-size: 13px; margin-top: 40px;">Aucun script présent dans cette section.</p>`;
             return;
         }
 
@@ -713,20 +793,16 @@
             const card = document.createElement('div');
             card.className = `script-card ${script.pinned ? 'pinned' : ''}`;
             card.onclick = () => openReader(script.id);
-            
-            let badgeStyle = 'badge-tourner';
-            if(script.category === 'DÉJÀ TOURNÉS') badgeStyle = 'badge-tourne';
-            if(script.category === 'DÉJÀ PUBLIÉS') badgeStyle = 'badge-publie';
 
             card.innerHTML = `
                 <div class="card-indicators">
-                    ${script.pinned ? '<i class="fa-solid fa-thumbtack ind-pin" title="Épinglé"></i>' : ''}
-                    ${script.favorite ? '<i class="fa-solid fa-star ind-fav" title="Favori"></i>' : ''}
+                    ${script.pinned ? '<i class="fa-solid fa-thumbtack ind-pin"></i>' : ''}
+                    ${script.favorite ? '<i class="fa-solid fa-star ind-fav"></i>' : ''}
                 </div>
                 <h4>${escapeHtml(script.title)}</h4>
                 <p>${escapeHtml(script.content)}</p>
                 <div class="script-meta">
-                    <span class="badge-status ${badgeStyle}">${script.category}</span>
+                    <span class="badge-status badge-tourner">${script.category}</span>
                     <span><i class="fa-regular fa-clock"></i> ${formatDate(script.updatedAt)}</span>
                     ${script.confirmed ? '<span class="badge-status badge-confirmed"><i class="fa-solid fa-check"></i> CONFIRMÉ</span>' : ''}
                 </div>
@@ -742,44 +818,32 @@
         }
     }
 
-    // Vue Lecteur Éditorial & Boutons Premium
+    // LECTURE DU SCRIPT & DECOUPAGE INTELLIGENT EN PARTIES
     function openReader(id) {
         currentScriptId = id;
         const script = scripts.find(s => s.id === id);
         
         document.getElementById('reader-title').innerText = script.title;
-        document.getElementById('reader-cat').innerText = script.category;
-        document.getElementById('reader-status').innerText = script.confirmed ? 'Confirmé' : 'En cours';
-        document.getElementById('reader-created').innerText = formatDate(script.createdAt);
-        document.getElementById('reader-updated').innerText = formatDate(script.updatedAt);
-        document.getElementById('reader-content').innerText = script.content;
 
-        // Met à jour les états des boutons favoris / pin
-        const btnFav = document.getElementById('btn-fav');
-        const btnPin = document.getElementById('btn-pin');
-        btnFav.className = `action-btn ${script.favorite ? 'active-fav' : ''}`;
-        btnPin.className = `action-btn ${script.pinned ? 'active-pin' : ''}`;
+        // Configuration du Stepper Workflow
+        renderStepperButtons(script);
 
-        // Configuration Workflow Rapide
-        const wfBox = document.getElementById('workflow-buttons');
-        wfBox.innerHTML = '';
-        
-        if (script.category === 'À TOURNER') {
-            wfBox.innerHTML = `<button class="btn btn-secondary" style="font-size:10px; padding:6px 10px;" onclick="transferCategory('DÉJÀ TOURNÉS')">🎥 Passer à DÉJÀ TOURNÉ</button>`;
-        } else if (script.category === 'DÉJÀ TOURNÉS') {
-            wfBox.innerHTML = `<button class="btn btn-secondary" style="font-size:10px; padding:6px 10px;" onclick="transferCategory('DÉJÀ PUBLIÉS')">📢 Passer à DÉJÀ PUBLIÉ</button>`;
-        } else {
-            wfBox.innerHTML = `<span style="font-size:10px; color:var(--text-muted);">Inclus dans ${script.category}</span>`;
-        }
+        // Découpage automatique en Parties pour une lecture confortable
+        renderScriptParts(script.content);
 
+        // Action Bar States
+        document.getElementById('btn-fav').className = `action-btn ${script.favorite ? 'active-fav' : ''}`;
+        document.getElementById('btn-pin').className = `action-btn ${script.pinned ? 'active-pin' : ''}`;
+
+        // Zone Confirmation / Signature
         const confirmArea = document.getElementById('confirmation-area');
         if (script.confirmed) {
             confirmArea.innerHTML = `
-                <div class="badge-status badge-confirmed" style="font-size: 11px; padding: 6px 12px; display: inline-block;">
-                    ✓ SCRIPT CONFIRMÉ LE ${formatDate(script.confirmedAt)}
+                <div class="badge-status badge-confirmed" style="font-size: 11px; padding: 6px 12px; margin-bottom: 10px;">
+                    ✓ SCRIPT CONFIRMÉ LE ${formatDate(script.history?.confirmedAt)}
                 </div>
-                <div class="signature-text">✒︎ 𝒵𝒶𝓀𝒶𝓇𝒾𝒶 𝒯𝓋 ★</div>
-                <div class="signature-sub">Porte-voix de la mémoire africaine</div>
+                <div style="font-family: 'Great Vibes', cursive; font-size: 30px; color: var(--cat-tous);">✒︎ 𝒵𝒶𝓀𝒶𝓇𝒾𝒶 𝒯𝓋 ★</div>
+                <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">Porte-voix de la mémoire africaine</div>
             `;
         } else {
             confirmArea.innerHTML = `
@@ -789,7 +853,115 @@
             `;
         }
 
+        // Affichage de l'historique complet des dates
+        renderHistoryItems(script);
+
         showView('reader-view');
+    }
+
+    function renderStepperButtons(script) {
+        const container = document.getElementById('stepper-buttons-container');
+        container.innerHTML = '';
+
+        if(script.inTrash) {
+            container.innerHTML = `<button class="btn btn-secondary" style="font-size:11px;" onclick="restoreFromTrash('${script.id}')">↩️ RESTAURER DE LA CORBEILLE</button>`;
+            return;
+        }
+
+        WORKFLOW_STEPS.forEach(step => {
+            const isCurrent = script.category === step;
+            const btn = document.createElement('div');
+            btn.className = `stepper-btn ${isCurrent ? 'current' : ''}`;
+            btn.innerHTML = `${isCurrent ? '✓ ' : ''}${step}`;
+            btn.onclick = () => changeScriptWorkflowStep(step);
+            container.appendChild(btn);
+        });
+    }
+
+    function changeScriptWorkflowStep(newStep) {
+        const script = scripts.find(s => s.id === currentScriptId);
+        if (script && script.category !== newStep) {
+            script.category = newStep;
+            script.updatedAt = Date.now();
+            
+            // MAJ Historique spécifique
+            if (!script.history) script.history = {};
+            if (newStep === 'DÉJÀ TOURNÉS') script.history.tourneAt = Date.now();
+            if (newStep === 'À MONTER') script.history.monterAt = Date.now();
+            if (newStep === 'À VÉRIFIER') script.history.verifierAt = Date.now();
+            if (newStep === 'DÉJÀ PUBLIÉS') script.history.publieAt = Date.now();
+
+            persistScripts();
+            openReader(currentScriptId);
+            showToast(`✓ Déplacé vers ${newStep}`);
+        }
+    }
+
+    // Découpage automatique des scripts longs en "Parties" aérées
+    function renderScriptParts(fullText) {
+        const container = document.getElementById('reader-parts-container');
+        container.innerHTML = '';
+
+        const paragraphs = fullText.split(/\n\s*\n/).filter(p => p.trim() !== '');
+
+        if (paragraphs.length <= 2) {
+            // Script court
+            container.innerHTML = `
+                <div class="script-part-card">
+                    <div class="part-header"><span>RÉCIT COMPLET</span></div>
+                    <div class="part-content">${escapeHtml(fullText)}</div>
+                </div>
+            `;
+            return;
+        }
+
+        // Découpage dynamique en 3 ou 4 parties
+        const total = paragraphs.length;
+        const partSize = Math.ceil(total / 3);
+        
+        let part1 = paragraphs.slice(0, partSize).join('\n\n');
+        let part2 = paragraphs.slice(partSize, partSize * 2).join('\n\n');
+        let part3 = paragraphs.slice(partSize * 2).join('\n\n');
+
+        const parts = [
+            { title: 'PARTIE 1 — Introduction & Accroche', text: part1 },
+            { title: 'PARTIE 2 — Développement du Récit', text: part2 },
+            { title: 'PARTIE 3 — Suite & Message Final', text: part3 }
+        ];
+
+        parts.forEach(p => {
+            if (p.text && p.text.trim() !== '') {
+                const card = document.createElement('div');
+                card.className = 'script-part-card';
+                card.innerHTML = `
+                    <div class="part-header"><span>${p.title}</span><i class="fa-solid fa-book-open"></i></div>
+                    <div class="part-content">${escapeHtml(p.text)}</div>
+                `;
+                container.appendChild(card);
+            }
+        });
+    }
+
+    function renderHistoryItems(script) {
+        const container = document.getElementById('history-items-container');
+        const h = script.history || {};
+
+        const items = [
+            { lbl: 'Création initiale', val: script.createdAt },
+            { lbl: 'Dernière modification', val: script.updatedAt },
+            { lbl: 'Passage en Tourné', val: h.tourneAt },
+            { lbl: 'Passage en Montage', val: h.monterAt },
+            { lbl: 'Passage à Vérifier', val: h.verifierAt },
+            { lbl: 'Publication officielle', val: h.publieAt },
+            { lbl: 'Confirmation finale', val: h.confirmedAt }
+        ];
+
+        container.innerHTML = items.map(it => `
+            <div class="history-item">
+                <span>${it.lbl}</span>
+                <strong>${formatDate(it.val)}</strong>
+            </div>
+        `).join('');
     }
 
     function toggleDropdownMenu() {
@@ -801,108 +973,44 @@
         openCategory(currentCategory);
     }
 
-    // Actions Premium sur Script
-    function transferCategory(newCat) {
-        const script = scripts.find(s => s.id === currentScriptId);
-        if (script) {
-            script.category = newCat;
-            script.updatedAt = Date.now();
-            persistScripts();
-            openReader(currentScriptId);
-            showToast(`✓ Déplacé vers ${newCat}`);
-        }
-    }
-
-    function toggleFavoriteScript(id) {
+    // GESTION CORBEILLE & SUPPRESSION
+    function moveToTrash(id) {
         const script = scripts.find(s => s.id === id);
         if (script) {
-            script.favorite = !script.favorite;
+            script.inTrash = true;
             persistScripts();
-            openReader(id);
-            showToast(script.favorite ? '⭐ Ajouté aux favoris' : 'Retiré des favoris');
+            showToast('🗑️ Déplacé dans la Corbeille');
+            openCategory(currentCategory);
         }
     }
 
-    function togglePinScript(id) {
+    function restoreFromTrash(id) {
         const script = scripts.find(s => s.id === id);
         if (script) {
-            script.pinned = !script.pinned;
+            script.inTrash = false;
             persistScripts();
+            showToast('↩️ Script restauré');
             openReader(id);
-            showToast(script.pinned ? '📌 Script épinglé en haut' : 'Script désépinglé');
         }
     }
 
-    function copyScriptText() {
-        const script = scripts.find(s => s.id === currentScriptId);
-        if (script) {
-            const formattedText = `${script.title}\n\n${script.content}\n\n✒︎ 𝒵𝒶𝓀𝒶𝓇𝒾𝒶 𝒯𝓋 ★\nPorte-voix de la mémoire africaine`;
-            navigator.clipboard.writeText(formattedText).then(() => {
-                showToast('✓ Script copié avec succès');
-            });
-        }
+    function permanentDeleteScript() {
+        scripts = scripts.filter(s => s.id !== currentScriptId);
+        persistScripts();
+        closeModal();
+        openCategory('CORBEILLE');
+        showToast('🗑️ Supprimé définitivement');
     }
 
-    function shareScriptText() {
-        const script = scripts.find(s => s.id === currentScriptId);
-        if (script) {
-            const shareData = {
-                title: script.title,
-                text: `ZAKARIA TV — ZTV\n\n🎬 ${script.title.toUpperCase()}\n\n${script.content}\n\n✒︎ 𝒵𝒶𝓀𝒶𝓇𝒾𝒶 𝒯𝓋 ★\nPorte-voix de la mémoire africaine`
-            };
-            if (navigator.share) {
-                navigator.share(shareData).catch(() => {});
-            } else {
-                copyScriptText();
-            }
-        }
+    function closeModal() {
+        document.getElementById('delete-modal').style.display = 'none';
     }
 
-    function shareScriptImage() {
-        const script = scripts.find(s => s.id === currentScriptId);
-        if (!script) return;
-
-        document.getElementById('export-title').innerText = script.title;
-        document.getElementById('export-body').innerText = script.content;
-
-        const target = document.getElementById('export-card-hidden');
-
-        html2canvas(target, { backgroundColor: '#0B0E14', scale: 2 }).then(canvas => {
-            canvas.toBlob(blob => {
-                const file = new File([blob], `${script.title}.png`, { type: 'image/png' });
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    navigator.share({
-                        files: [file],
-                        title: script.title,
-                        text: 'Fiche Éditoriale ZAKARIA TV'
-                    });
-                } else {
-                    const link = document.createElement('a');
-                    link.download = `ZTV_${script.title}.png`;
-                    link.href = canvas.toDataURL();
-                    link.click();
-                    showToast('🖼️ Fiche image téléchargée');
-                }
-            });
-        });
-    }
-
-    function markAsConfirmed(id) {
-        const script = scripts.find(s => s.id === id);
-        if (script) {
-            script.confirmed = true;
-            script.confirmedAt = Date.now();
-            persistScripts();
-            openReader(id);
-            showToast('✓ Script confirmé');
-        }
-    }
-
-    // Édition & Modification
+    // ÉDITION & ANNULATION DE MODIFICATION
     function openEditor(id = null) {
         currentScriptId = id;
         const deleteBtn = document.getElementById('delete-btn');
-        const duplicateBtn = document.getElementById('duplicate-btn');
+        const undoBtn = document.getElementById('undo-btn');
         const screenTitle = document.getElementById('editor-screen-title');
 
         if (id) {
@@ -912,15 +1020,15 @@
             document.getElementById('script-content').value = script.content;
             
             deleteBtn.style.display = 'flex';
-            duplicateBtn.style.display = 'flex';
+            undoBtn.style.display = script.previousContent ? 'flex' : 'none';
             screenTitle.innerText = 'Modifier le Script';
         } else {
             document.getElementById('script-title').value = '';
-            document.getElementById('script-category').value = currentCategory !== 'TOUS' ? currentCategory : 'À TOURNER';
+            document.getElementById('script-category').value = currentCategory !== 'TOUS' && currentCategory !== 'CORBEILLE' ? currentCategory : 'À TOURNER';
             document.getElementById('script-content').value = '';
             
             deleteBtn.style.display = 'none';
-            duplicateBtn.style.display = 'none';
+            undoBtn.style.display = 'none';
             screenTitle.innerText = 'Nouveau Script';
         }
 
@@ -941,10 +1049,13 @@
 
         if (currentScriptId) {
             const index = scripts.findIndex(s => s.id === currentScriptId);
+            const oldScript = scripts[index];
+
             scripts[index] = {
-                ...scripts[index],
+                ...oldScript,
                 title,
                 category,
+                previousContent: oldScript.content, // Conservation pour Annulation
                 content,
                 updatedAt: now
             };
@@ -957,8 +1068,10 @@
                 confirmed: false,
                 favorite: false,
                 pinned: false,
+                inTrash: false,
                 createdAt: now,
-                updatedAt: now
+                updatedAt: now,
+                history: { createdAt: now }
             };
             scripts.unshift(newScript);
         }
@@ -968,38 +1081,134 @@
         showToast('💾 Sauvegardé avec succès');
     }
 
-    function duplicateScript() {
+    function undoLastEdit() {
         if (!currentScriptId) return;
-        const original = scripts.find(s => s.id === currentScriptId);
-        const now = Date.now();
-        const copy = {
-            ...original,
-            id: now.toString(),
-            title: `${original.title} (Copie)`,
-            confirmed: false,
-            createdAt: now,
-            updatedAt: now
+        const script = scripts.find(s => s.id === currentScriptId);
+        if (script && script.previousContent) {
+            const temp = script.content;
+            script.content = script.previousContent;
+            script.previousContent = temp;
+            document.getElementById('script-content').value = script.content;
+            persistScripts();
+            showToast('↩️ Version précédente restaurée');
+        }
+    }
+
+    function toggleFavoriteScript(id) {
+        const script = scripts.find(s => s.id === id);
+        if (script) {
+            script.favorite = !script.favorite;
+            persistScripts();
+            openReader(id);
+            showToast(script.favorite ? '⭐ Ajouté aux favoris' : 'Retiré des favoris');
+        }
+    }
+
+    function togglePinScript(id) {
+        const script = scripts.find(s => s.id === id);
+        if (script) {
+            script.pinned = !script.pinned;
+            persistScripts();
+            openReader(id);
+            showToast(script.pinned ? '📌 Épinglé en haut' : 'Désépinglé');
+        }
+    }
+
+    function copyScriptText() {
+        const script = scripts.find(s => s.id === currentScriptId);
+        if (script) {
+            const text = `${script.title}\n\n${script.content}\n\n✒︎ 𝒵𝒶𝓀𝒶𝓇𝒾𝒶 𝒯𝓋 ★\nPorte-voix de la mémoire africaine`;
+            navigator.clipboard.writeText(text).then(() => showToast('✓ Script copié avec succès'));
+        }
+    }
+
+    function shareScriptText() {
+        const script = scripts.find(s => s.id === currentScriptId);
+        if (script) {
+            const shareData = {
+                title: script.title,
+                text: `ZAKARIA TV — ZTV\n\n🎬 ${script.title.toUpperCase()}\n\n${script.content}\n\n✒︎ 𝒵𝒶𝓀𝒶𝓇𝒾𝒶 𝒯𝓋 ★\nPorte-voix de la mémoire africaine`
+            };
+            if (navigator.share) navigator.share(shareData).catch(() => {});
+            else copyScriptText();
+        }
+    }
+
+    function shareScriptImage() {
+        const script = scripts.find(s => s.id === currentScriptId);
+        if (!script) return;
+
+        document.getElementById('export-title').innerText = script.title;
+        document.getElementById('export-body').innerText = script.content;
+
+        const target = document.getElementById('export-card-hidden');
+
+        html2canvas(target, { backgroundColor: '#0B0E14', scale: 2 }).then(canvas => {
+            canvas.toBlob(blob => {
+                const file = new File([blob], `${script.title}.png`, { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    navigator.share({ files: [file], title: script.title, text: 'Fiche Éditoriale ZAKARIA TV' });
+                } else {
+                    const link = document.createElement('a');
+                    link.download = `ZTV_${script.title}.png`;
+                    link.href = canvas.toDataURL();
+                    link.click();
+                    showToast('🖼️ Fiche image téléchargée');
+                }
+            });
+        });
+    }
+
+    function markAsConfirmed(id) {
+        const script = scripts.find(s => s.id === id);
+        if (script) {
+            script.confirmed = true;
+            if(!script.history) script.history = {};
+            script.history.confirmedAt = Date.now();
+            persistScripts();
+            openReader(id);
+            showToast('✓ Script confirmé');
+        }
+    }
+
+    // EXPORT ET IMPORTATION JSON HORS LIGNE
+    function exportData() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(scripts, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", `ZTV_BACKUP_SCRIPTS_${new Date().toISOString().slice(0,10)}.json`);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+        showToast('📦 Fichier d\'exportation télécharge');
+    }
+
+    function triggerImport() {
+        document.getElementById('import-file').click();
+    }
+
+    function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const importedScripts = JSON.parse(e.target.result);
+                if (Array.isArray(importedScripts)) {
+                    scripts = importedScripts;
+                    persistScripts();
+                    updateCounts();
+                    showToast('📥 Scripts restaurés avec succès');
+                    showView('dashboard-view');
+                } else {
+                    alert('Format de fichier invalide.');
+                }
+            } catch (err) {
+                alert('Erreur lors de la lecture du fichier de sauvegarde.');
+            }
         };
-        scripts.unshift(copy);
-        persistScripts();
-        openCategory(copy.category);
-        showToast('📋 Script dupliqué');
-    }
-
-    function confirmDelete() {
-        document.getElementById('delete-modal').style.display = 'flex';
-    }
-
-    function closeModal() {
-        document.getElementById('delete-modal').style.display = 'none';
-    }
-
-    function deleteCurrentScript() {
-        scripts = scripts.filter(s => s.id !== currentScriptId);
-        persistScripts();
-        closeModal();
-        openCategory(currentCategory);
-        showToast('🗑️ Script supprimé');
+        reader.readAsText(file);
     }
 
     function persistScripts() {
@@ -1009,7 +1218,7 @@
     function formatDate(timestamp) {
         if(!timestamp) return '--';
         const d = new Date(timestamp);
-        return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+        return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute:'2-digit' });
     }
 
     function escapeHtml(text) {
